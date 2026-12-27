@@ -1,808 +1,88 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BobadillaS | Gestión Inmobiliaria con Ventaja Ingenieril</title>
-  <meta name="description" content="Miguel Bobadilla, Agente MVCS e Ingeniero. Asesoría inmobiliaria con respaldo técnico: seguridad legal, precisión en valoración y análisis de inversión en Lima." />
-  <meta name="keywords" content="agente inmobiliario Lima, ingeniero geógrafo, venta de propiedades, compra segura, asesoría inversión, plusvalía, Lima Moderna" />
-  <meta name="author" content="Miguel Bobadilla Sandoval" />
-  <meta name="robots" content="index, follow" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
-
-  <style>
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: #ffffff;
-      color: #1f2937;
-    }
-    .nav-item.active {
-      border-bottom: 2px solid #003DA5;
-      color: #003DA5;
-      font-weight: 600;
-    }
-    .view-section {
-      display: none;
-    }
-    .view-section.active {
-      display: block;
-      animation: fadeIn 0.5s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .whatsapp-float {
-      position: fixed;
-      width: 60px;
-      height: 60px;
-      bottom: 40px;
-      right: 40px;
-      background-color: #25d366;
-      color: #fff;
-      border-radius: 50px;
-      text-align: center;
-      font-size: 30px;
-      box-shadow: 2px 2px 3px #999;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-    .stats-card {
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    .stats-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chusik Ñan — Territorio y Turismo Rural</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 0; background-color: #f4f6f4; }
+        header { background-color: #2c5e3b; color: white; text-align: center; padding: 3.5rem 1rem; }
+        header h1 { margin: 0; font-size: 2.8rem; letter-spacing: 1px; }
+        header p { font-size: 1.2rem; opacity: 0.95; margin-top: 0.5rem; }
+        nav { background-color: #1e4028; text-align: center; padding: 0.7rem; }
+        nav a { color: white; text-decoration: none; padding: 0.5rem 1.2rem; display: inline-block; font-weight: 500; font-size: 0.95rem; }
+        nav a:hover { background-color: #2c5e3b; border-radius: 4px; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; border-radius: 8px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+        h2 { color: #2c5e3b; border-bottom: 2px solid #e0e6e0; padding-bottom: 0.5rem; margin-top: 0; }
+        .btn { display: inline-block; background-color: #2c5e3b; color: white; padding: 0.8rem 1.6rem; text-decoration: none; border-radius: 5px; margin-top: 1rem; font-weight: bold; }
+        .btn:hover { background-color: #1e4028; }
+        .blog-list { list-style: none; padding: 0; }
+        .blog-list li { margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px dashed #ddd; }
+        .blog-list a { color: #2c5e3b; text-decoration: none; font-weight: bold; font-size: 1.1rem; }
+        .blog-list a:hover { text-decoration: underline; }
+        .blog-list p { margin: 0.3rem 0 0 0; color: #555; font-size: 0.95rem; }
+        footer { text-align: center; padding: 2rem; color: #666; font-size: 0.85rem; margin-top: 2rem; border-top: 1px solid #ddd; }
+    </style>
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
- <!-- Navigation -->
-<nav class="bg-white shadow-sm sticky top-0 z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between h-16">
-      <div class="flex items-center">
-        <i class="ph ph-house-line text-3xl text-[#003DA5] mr-2"></i>
-        <span class="font-bold text-xl tracking-tight text-[#003DA5]">BOBADILLA<span class="text-[#DC1C2E]">S</span></span>
-      </div>
-      <div class="hidden md:flex space-x-8 items-center">
-        <button onclick="navigate('vision')" class="nav-item active px-3 py-2 text-sm font-medium">Visión</button>
-        <button onclick="navigate('advantage')" class="nav-item px-3 py-2 text-sm font-medium text-gray-500 hover:text-[#003DA5]">Mi Ventaja</button>
-        <button onclick="navigate('services')" class="nav-item px-3 py-2 text-sm font-medium text-gray-500 hover:text-[#003DA5]">Mis Servicios</button>
-        <button onclick="navigate('market')" class="nav-item px-3 py-2 text-sm font-medium text-gray-500 hover:text-[#003DA5]">Mercado & Hubs</button>
-        <a href="blog.html" class="nav-item px-3 py-2 text-sm font-medium text-gray-500 hover:text-[#003DA5]">Blog</a>
-        <button onclick="navigate('contact')" class="nav-item bg-[#DC1C2E] hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
-          <i class="ph ph-whatsapp-logo mr-1"></i> Contactar
-        </button>
-      </div>
-      <button id="mobile-menu-button" class="md:hidden text-gray-500 hover:text-[#003DA5]">
-        <i class="ph ph-list text-2xl"></i>
-      </button>
-    </div>
-    <div id="mobile-menu" class="hidden md:hidden py-4 space-y-2">
-      <button onclick="navigate('vision')" class="block w-full text-left px-3 py-2 rounded hover:bg-blue-50">Visión</button>
-      <button onclick="navigate('advantage')" class="block w-full text-left px-3 py-2 rounded hover:bg-blue-50">Mi Ventaja</button>
-      <button onclick="navigate('services')" class="block w-full text-left px-3 py-2 rounded hover:bg-blue-50">Mis Servicios</button>
-      <button onclick="navigate('market')" class="block w-full text-left px-3 py-2 rounded hover:bg-blue-50">Mercado & Hubs</button>
-      <a href="blog.html" class="block w-full text-left px-3 py-2 rounded hover:bg-blue-50">Blog</a>
-      <button onclick="navigate('contact')" class="block w-full text-left px-3 py-2 rounded bg-red-50 text-red-700 hover:bg-red-100">
-        <i class="ph ph-whatsapp-logo mr-1"></i> Contactar
-      </button>
-    </div>
-  </div>
+<header>
+    <h1>Chusik Ñan</h1>
+    <p>Territorio y Turismo Rural — Del territorio al emprendimiento rural</p>
+</header>
+
+<nav>
+    <a href="#sobre-mi">El Proyecto</a>
+    <a href="#blog">Artículos</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#contacto">Contacto</a>
 </nav>
 
-  <!-- Main Content -->
-  <main class="flex-grow container mx-auto px-4 py-8 space-y-12">
-    <!-- SECTION 1: HERO & VISION -->
-    <section id="vision" class="view-section active">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-          <div class="inline-block bg-blue-100 text-[#003DA5] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide">
-            Ingeniería Aplicada a Bienes Raíces
-          </div>
-          <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-            Su Propiedad, Nuestra <br><span class="text-[#003DA5]">Precisión Estratégica</span>
-          </h1>
-          <p class="text-lg text-gray-600 italic border-l-4 border-[#DC1C2E] pl-4">
-          "Somos <strong>Gestión Inmobiliaria BobadillaS</strong>, <strong>afiliado oficial de RE/MAX Conecta</strong>. No solo conectamos clientes con propiedades; asesoramos inversiones con seguridad legal, valoración precisa y análisis de mercado fundamentado en ingeniería y datos, respaldados por toda la red global y experiencia de RE/MAX."
-          </p>
-          <div class="flex space-x-4 pt-4">
-            <div class="flex items-center text-sm text-gray-500">
-              <i class="ph ph-certificate text-[#DC1C2E] text-xl mr-2"></i><span>Agente 20679-PN-MVCS</span>
-            </div>
-            <div class="flex items-center text-sm text-gray-500">
-              <i class="ph ph-ruler text-[#DC1C2E] text-xl mr-2"></i><span>Ing. Geógrafo CIP 79921</span>
-            </div>
-          </div>
-        </div>
-        <div class="relative">
-          <div class="relative bg-white p-2 rounded-2xl shadow-xl">
-            <div class="aspect-[4/5] bg-gray-200 rounded-xl overflow-hidden relative group">
-              <img src="BobadillaS.png" alt="Miguel Bobadilla Sandoval - Agente e Ingeniero" class="w-full h-full object-cover" loading="lazy">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex flex-col justify-end p-6">
-                <h3 class="text-white text-xl font-bold">Miguel Bobadilla Sandoval</h3>
-                <p class="text-gray-300 text-sm">CEO & Fundador</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 2: MI VENTAJA -->
-    <section id="advantage" class="view-section">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mi Ventaja: Ingeniería + Propiedad</h2>
-        <p class="text-gray-600 max-w-3xl mx-auto">Combino mi formación técnica como ingeniero con la experiencia inmobiliaria para ofrecer un servicio integral, preciso y seguro.</p>
-      </div>
-      
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Tarjeta 1 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <div class="text-[#003DA5] mb-4">
-            <i class="ph ph-shield-check text-4xl"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Seguridad Legal</h3>
-          <p class="text-gray-600">Verificación exhaustiva de títulos, licencias y cargas para garantizar transacciones 100% legales y sin riesgos. Revisión de escrituras, registro de propiedad y estado de deudas municipales.</p>
-        </div>
-        
-        <!-- Tarjeta 2 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <div class="text-[#DC1C2E] mb-4">
-            <i class="ph ph-ruler text-4xl"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Precisión en Valoración</h3>
-          <p class="text-gray-600">Análisis técnico de dimensiones, estado estructural y potencial de desarrollo para una valoración real y justa. Uso de herramientas topográficas y métricas profesionales.</p>
-        </div>
-        
-        <!-- Tarjeta 3 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <div class="text-[#003DA5] mb-4">
-            <i class="ph ph-trend-up text-4xl"></i>
-          </div>
-          <h3 class="text-xl font-bold mb-3">Plusvalía Garantizada</h3>
-          <p class="text-gray-600">Identifico oportunidades de revalorización basadas en proyectos urbanos, accesibilidad y tendencias de mercado. Análisis de datos históricos y proyecciones de crecimiento.</p>
-        </div>
-      </div>
-
-      <!-- Estadísticas adicionales -->
-      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6">
-        <div class="text-center p-6 bg-blue-50 rounded-xl">
-          <div class="text-3xl font-bold text-[#003DA5]">15+</div>
-          <div class="text-gray-600 mt-2">Años de experiencia</div>
-        </div>
-        <div class="text-center p-6 bg-red-50 rounded-xl">
-          <div class="text-3xl font-bold text-[#DC1C2E]">200+</div>
-          <div class="text-gray-600 mt-2">Transacciones exitosas</div>
-        </div>
-        <div class="text-center p-6 bg-blue-50 rounded-xl">
-          <div class="text-3xl font-bold text-[#003DA5]">100%</div>
-          <div class="text-gray-600 mt-2">Clientes satisfechos</div>
-        </div>
-        <div class="text-center p-6 bg-red-50 rounded-xl">
-          <div class="text-3xl font-bold text-[#DC1C2E]">50M+</div>
-          <div class="text-gray-600 mt-2">USD en propiedades gestionadas</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION 3: MIS SERVICIOS -->
-    <section id="services" class="view-section">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Servicios Profesionales</h2>
-        <p class="text-gray-600 max-w-3xl mx-auto">Ofrezco un acompañamiento completo en cada etapa de tu inversión inmobiliaria.</p>
-      </div>
-      
-      <div class="grid md:grid-cols-3 gap-8">
-        <!-- Servicio 1 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <h3 class="text-xl font-bold mb-4 text-[#003DA5]">Venta con Estrategia</h3>
-          <p class="text-gray-600 mb-4">Maximizo el valor de tu propiedad con un plan de venta personalizado basado en análisis de mercado y marketing digital avanzado.</p>
-          <ul class="space-y-3 text-gray-600">
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Valoración técnica justa</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Marketing profesional</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Negociación experta</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Fotografía y tours virtuales</li>
-          </ul>
-        </div>
-        
-        <!-- Servicio 2 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <h3 class="text-xl font-bold mb-4 text-[#003DA5]">Compra Segura</h3>
-          <p class="text-gray-600 mb-4">Encuentro la propiedad ideal que se ajusta a tus necesidades y presupuesto, garantizando seguridad legal y financiera.</p>
-          <ul class="space-y-3 text-gray-600">
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Búsqueda filtrada</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Inspección técnica</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Asesoría legal completa</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Financiamiento y créditos</li>
-          </ul>
-        </div>
-        
-        <!-- Servicio 3 -->
-        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 stats-card">
-          <h3 class="text-xl font-bold mb-4 text-[#003DA5]">Consultoría de Inversión</h3>
-          <p class="text-gray-600 mb-4">Identifico oportunidades de inversión con alto potencial de rentabilidad y plusvalía en el mercado inmobiliario limeño.</p>
-          <ul class="space-y-3 text-gray-600">
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Análisis de rentabilidad</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Proyección de plusvalía</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Planificación fiscal</li>
-            <li class="flex items-start"><i class="ph ph-check-circle text-[#DC1C2E] mr-2 mt-1"></i> Estudio de mercado avanzado</li>
-          </ul>
-        </div>
-      </div>
-
-            <!-- Servicios Especializados -->
-      <div class="mt-12 bg-gradient-to-r from-[#003DA5] to-[#0056D6] text-white p-8 rounded-2xl">
-        <h3 class="text-2xl font-bold mb-6 text-center">Servicios Especializados</h3>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="text-center p-4">
-            <i class="ph ph-blueprint text-4xl mb-4"></i>
-            <h4 class="font-bold mb-2">Análisis Técnico de Potencial Constructivo</h4>
-            <p class="text-blue-100 text-sm">Evaluación ingenieril para identificar oportunidades de ampliación, redistribución o mejora que maximicen el valor de tu propiedad</p>
-          </div>
-          
-          <div class="text-center p-4">
-            <i class="ph ph-magnifying-glass text-4xl mb-4"></i>
-            <h4 class="font-bold mb-2">Verificación Técnica Preventiva</h4>
-            <p class="text-blue-100 text-sm">Inspección detallada de estado estructural, instalaciones y documentación técnica para prevenir riesgos en tu inversión</p>
-          </div>
-          
-          <div class="text-center p-4">
-            <i class="ph ph-handshake text-4xl mb-4"></i>
-            <h4 class="font-bold mb-2">Diagnóstico Inmobiliario Integral</h4>
-            <p class="text-blue-100 text-sm">Evaluación combinada de aspectos técnicos, legales y de mercado para una visión 360° de cualquier propiedad</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  <!-- SECTION 4: MERCADO & HUBS LIMA MODERNA -->
-  <section id="market" class="view-section">
-  <div class="text-center mb-12">
-    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Mercado & Hubs: Lima Moderna & Costa</h2>
-    <p class="text-gray-600 max-w-3xl mx-auto">Análisis estratégico de zonas con mayor potencial de plusvalía y rentabilidad en los distritos premium y emergentes de Lima</p>
-  </div>
-  
-  <!-- Mapa Conceptual de Zonificación -->
-  <div class="bg-gradient-to-r from-blue-50 to-white p-6 rounded-2xl shadow-lg mb-12">
-    <h3 class="text-xl font-bold mb-6 text-center text-[#003DA5]">Zonificación Estratégica de Inversión 2026</h3>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="text-center p-6 bg-white rounded-xl shadow-sm">
-        <div class="inline-block bg-[#003DA5] text-white text-xs font-bold px-3 py-1 rounded-full mb-4">TIER 1</div>
-        <h4 class="font-bold mb-3">Premium Consolidado</h4>
-        <p class="text-sm text-gray-600">Alta plusvalía, baja volatilidad</p>
-        <div class="mt-4 space-y-2">
-          <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Miraflores</span>
-          <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">San Borja</span>
-          <span class="inline-block bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Surco</span>
-        </div>
-      </div>
-      <div class="text-center p-6 bg-white rounded-xl shadow-sm">
-        <div class="inline-block bg-[#DC1C2E] text-white text-xs font-bold px-3 py-1 rounded-full mb-4">TIER 2</div>
-        <h4 class="font-bold mb-3">Emergente de Valor</h4>
-        <p class="text-sm text-gray-600">Crecimiento acelerado, oportunidad</p>
-        <div class="mt-4 space-y-2">
-          <span class="inline-block bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full">Barranco</span>
-          <span class="inline-block bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full">Surquillo</span>
-          <span class="inline-block bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full">Chorrillos</span>
-        </div>
-      </div>
-      <div class="text-center p-6 bg-white rounded-xl shadow-sm">
-        <div class="inline-block bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full mb-4">TIER 3</div>
-        <h4 class="font-bold mb-3">Costa Residencial</h4>
-        <p class="text-sm text-gray-600">Rentabilidad estacional, plusvalía proyectada</p>
-        <div class="mt-4 space-y-2">
-          <span class="inline-block bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full">Punta Negra</span>
-          <span class="inline-block bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full">San Bartolo</span>
-          <span class="inline-block bg-purple-100 text-purple-800 text-xs px-3 py-1 rounded-full">Chorrillos Costa</span>
-        </div>
-      </div>
+<div class="container">
+    <div class="card" id="sobre-mi">
+        <h2>El Camino del Viento</h2>
+        <p><strong>Chusik Ñan</strong> es una iniciativa de emprendimiento y articulación rural que busca transformar los recursos naturales, paisajísticos, agrícolas y culturales de los territorios en oportunidades económicas sostenibles para las familias campesinas del Perú.</p>
+        <p>Comenzamos en <strong>Canchaque, Piura</strong>, desarrollando una unidad piloto de experimentación y demostración bajo una metodología progresiva: <em>experimentar, validar, sistematizar, integrar y replicar</em>.</p>
+        <p>Este espacio reúne las reflexiones, metodologías y artículos técnicos sobre turismo rural comunitario, agricultura familiar, patrimonio territorial y desarrollo local.</p>
+        <a href="#contacto" class="btn">Conocer más / Contacto</a>
     </div>
-  </div>
-  
-  <div class="grid md:grid-cols-2 gap-12">
-    <!-- Gráfico de Proyección de Plusvalía -->
-    <div class="bg-white p-6 rounded-2xl shadow-lg">
-      <h3 class="text-xl font-bold mb-6 text-center">Proyección de Plusvalía 2024-2026</h3>
-      <canvas id="appreciationChart" height="300"></canvas>
+
+    <div class="card" id="blog">
+        <h2>Artículos y Reflexiones</h2>
+        <p>Contenido técnico y profesional sobre gestión territorial, turismo rural y sostenibilidad.</p>
+        <ul class="blog-list">
+            <li>
+                <a href="articulo-que-es-turismo.html">¿Qué es realmente el turismo? 3 conceptos clave para el turismo rural</a>
+                <p>El turismo no es solo viajar. Es desplazamiento, permanencia y experiencia. Por qué esto importa para tu proyecto rural.</p>
+            </li>
+            <!-- Aquí se irán agregando los siguientes artículos -->
+        </ul>
     </div>
-    
-    <!-- Análisis por Distrito -->
-    <div class="space-y-6">
-      <!-- Miraflores -->
-      <div class="bg-white p-6 rounded-2xl shadow-lg stats-card border-l-4 border-[#003DA5]">
-        <h3 class="text-xl font-bold mb-3 flex items-center">
-          <span class="text-[#003DA5]">Miraflores</span>
-          <span class="ml-auto text-sm font-normal bg-blue-100 text-blue-800 px-3 py-1 rounded-full">TIER 1</span>
-        </h3>
-        <div class="grid grid-cols-2 gap-4 mb-4">
-          <div class="text-center p-3 bg-blue-50 rounded-lg">
-            <div class="text-lg font-bold text-[#003DA5]">$3,800</div>
-            <div class="text-xs text-gray-600">Precio/m²</div>
-          </div>
-          <div class="text-center p-3 bg-green-50 rounded-lg">
-            <div class="text-lg font-bold text-green-600">+4.2%</div>
-            <div class="text-xs text-gray-600">Crecimiento anual</div>
-          </div>
-        </div>
-        <p class="text-sm text-gray-600 mb-3">El distrito emblemático mantiene liderazgo con proyectos residenciales de lujo y alta demanda corporativa.</p>
-        <div class="flex items-center text-sm text-gray-500">
-          <i class="ph ph-buildings mr-2"></i>
-          <span>Foco: Departamentos premium, oficinas corporativas</span>
-        </div>
-      </div>
-      
-      <!-- San Borja -->
-      <div class="bg-white p-6 rounded-2xl shadow-lg stats-card border-l-4 border-[#003DA5]">
-        <h3 class="text-xl font-bold mb-3 flex items-center">
-          <span class="text-[#003DA5]">San Borja</span>
-          <span class="ml-auto text-sm font-normal bg-blue-100 text-blue-800 px-3 py-1 rounded-full">TIER 1</span>
-        </h3>
-        <div class="grid grid-cols-2 gap-4 mb-4">
-          <div class="text-center p-3 bg-blue-50 rounded-lg">
-            <div class="text-lg font-bold text-[#003DA5]">$2,900</div>
-            <div class="text-xs text-gray-600">Precio/m²</div>
-          </div>
-          <div class="text-center p-3 bg-green-50 rounded-lg">
-            <div class="text-lg font-bold text-green-600">+5.1%</div>
-            <div class="text-xs text-gray-600">Crecimiento anual</div>
-          </div>
-        </div>
-        <p class="text-sm text-gray-600 mb-3">Destaca por seguridad y áreas verdes. Alta demanda familiar y profesional.</p>
-        <div class="flex items-center text-sm text-gray-500">
-          <i class="ph ph-tree mr-2"></i>
-          <span>Foco: Familias, profesionales, zonas tranquilas</span>
-        </div>
-      </div>
-      
-      <!-- Barranco -->
-      <div class="bg-white p-6 rounded-2xl shadow-lg stats-card border-l-4 border-[#DC1C2E]">
-        <h3 class="text-xl font-bold mb-3 flex items-center">
-          <span class="text-[#DC1C2E]">Barranco</span>
-          <span class="ml-auto text-sm font-normal bg-red-100 text-red-800 px-3 py-1 rounded-full">TIER 2</span>
-        </h3>
-        <div class="grid grid-cols-2 gap-4 mb-4">
-          <div class="text-center p-3 bg-red-50 rounded-lg">
-            <div class="text-lg font-bold text-[#DC1C2E]">$3,200</div>
-            <div class="text-xs text-gray-600">Precio/m²</div>
-          </div>
-          <div class="text-center p-3 bg-green-50 rounded-lg">
-            <div class="text-lg font-bold text-green-600">+6.8%</div>
-            <div class="text-xs text-gray-600">Crecimiento anual</div>
-          </div>
-        </div>
-        <p class="text-sm text-gray-600 mb-3">Distrito bohemio con mayor crecimiento porcentual. Atrae inversión turística y creativa.</p>
-        <div class="flex items-center text-sm text-gray-500">
-          <i class="ph ph-palette mr-2"></i>
-          <span>Foco: Propiedades con carácter, Airbnb, estudios</span>
-        </div>
-      </div>
+
+    <div class="card" id="recursos">
+        <h2>Recursos y Guías</h2>
+        <p>Materiales para emprendedores y gestores territoriales:</p>
+        <ul class="blog-list">
+            <li><a href="#">Guía de Turismo Vivencial Rural</a> (Próximamente)</li>
+            <li><a href="#">La Ruta del Anfitrión Rural</a> (Próximamente)</li>
+            <li><a href="#">El Método Costa Viva</a> (Próximamente)</li>
+        </ul>
     </div>
-  </div>
 
-  <!-- Tabla Comparativa Completa -->
-  <div class="mt-12 bg-white p-6 rounded-2xl shadow-lg">
-    <h3 class="text-xl font-bold mb-6 text-center">Comparativa Estratégica por Distrito - Proyección 2026</h3>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm text-left text-gray-600">
-        <thead class="text-xs text-gray-700 uppercase bg-gray-50">
-          <tr>
-            <th class="px-6 py-3">Distrito</th>
-            <th class="px-6 py-3">Precio Promedio (USD/m²)</th>
-            <th class="px-6 py-3">Crecimiento Anual 2024-2026</th>
-            <th class="px-6 py-3">Demanda</th>
-            <th class="px-6 py-3">Rentabilidad Proyectada</th>
-            <th class="px-6 py-3">Perfil de Inversor</th>
-          </tr>
-        </thead>
-        <tbody>
-          <!-- Miraflores -->
-          <tr class="bg-white border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#003DA5] rounded-full mr-2"></div>
-                Miraflores
-              </div>
-            </td>
-            <td class="px-6 py-4">$3,800 - $4,500</td>
-            <td class="px-6 py-4">+4.2%</td>
-            <td class="px-6 py-4">Muy Alta</td>
-            <td class="px-6 py-4">4.5% - 5.5%</td>
-            <td class="px-6 py-4">Conservador</td>
-          </tr>
-          <!-- San Borja -->
-          <tr class="bg-gray-50 border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#003DA5] rounded-full mr-2"></div>
-                San Borja
-              </div>
-            </td>
-            <td class="px-6 py-4">$2,900 - $3,500</td>
-            <td class="px-6 py-4">+5.1%</td>
-            <td class="px-6 py-4">Alta</td>
-            <td class="px-6 py-4">5.0% - 6.0%</td>
-            <td class="px-6 py-4">Familiar</td>
-          </tr>
-          <!-- Santiago de Surco -->
-          <tr class="bg-white border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#003DA5] rounded-full mr-2"></div>
-                Surco
-              </div>
-            </td>
-            <td class="px-6 py-4">$2,600 - $3,200</td>
-            <td class="px-6 py-4">+4.8%</td>
-            <td class="px-6 py-4">Alta</td>
-            <td class="px-6 py-4">4.8% - 5.8%</td>
-            <td class="px-6 py-4">Mixto</td>
-          </tr>
-          <!-- Barranco -->
-          <tr class="bg-gray-50 border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#DC1C2E] rounded-full mr-2"></div>
-                Barranco
-              </div>
-            </td>
-            <td class="px-6 py-4">$3,200 - $3,800</td>
-            <td class="px-6 py-4">+6.8%</td>
-            <td class="px-6 py-4">Media-Alta</td>
-            <td class="px-6 py-4">6.0% - 7.5%</td>
-            <td class="px-6 py-4">Arriesgado</td>
-          </tr>
-          <!-- Surquillo -->
-          <tr class="bg-white border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#DC1C2E] rounded-full mr-2"></div>
-                Surquillo
-              </div>
-            </td>
-            <td class="px-6 py-4">$2,200 - $2,700</td>
-            <td class="px-6 py-4">+5.5%</td>
-            <td class="px-6 py-4">Media</td>
-            <td class="px-6 py-4">5.5% - 6.5%</td>
-            <td class="px-6 py-4">Oportunista</td>
-          </tr>
-          <!-- Chorrillos -->
-          <tr class="bg-gray-50 border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-[#DC1C2E] rounded-full mr-2"></div>
-                Chorrillos
-              </div>
-            </td>
-            <td class="px-6 py-4">$1,800 - $2,300</td>
-            <td class="px-6 py-4">+7.2%</td>
-            <td class="px-6 py-4">Media-Creciente</td>
-            <td class="px-6 py-4">6.5% - 8.0%</td>
-            <td class="px-6 py-4">Visionario</td>
-          </tr>
-          <!-- San Juan de Miraflores -->
-          <tr class="bg-white border-b">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-purple-600 rounded-full mr-2"></div>
-                SJM (Zonas Premium)
-              </div>
-            </td>
-            <td class="px-6 py-4">$1,500 - $1,900</td>
-            <td class="px-6 py-4">+8.5%</td>
-            <td class="px-6 py-4">Alta-Creciente</td>
-            <td class="px-6 py-4">7.5% - 9.0%</td>
-            <td class="px-6 py-4">Agresivo</td>
-          </tr>
-          <!-- Costa (Punta Negra/San Bartolo) -->
-          <tr class="bg-gray-50">
-            <td class="px-6 py-4 font-medium">
-              <div class="flex items-center">
-                <div class="w-3 h-3 bg-purple-600 rounded-full mr-2"></div>
-                Costa (Punta Negra/San Bartolo)
-              </div>
-            </td>
-            <td class="px-6 py-4">$2,000 - $3,500*</td>
-            <td class="px-6 py-4">+6.0%</td>
-            <td class="px-6 py-4">Estacional</td>
-            <td class="px-6 py-4">5.0% - 12.0%*</td>
-            <td class="px-6 py-4">Estacional</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="text-xs text-gray-500 mt-4">*Variación amplia según ubicación frente al mar y temporada</p>
+    <div class="card" id="contacto">
+        <h2>Contacto</h2>
+        <p>Para consultas sobre el proyecto, colaboraciones o servicios de consultoría territorial:</p>
+        <p><strong>Email:</strong> vidaverde.proyectos@gmail.com</p>
+        <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/m-leandro-bobadilla-s-8b9953399/" target="_blank">M. Leandro Bobadilla S.</a></p>
+        <p><strong>Página de LinkedIn:</strong> <a href="https://www.linkedin.com/company/145630172/" target="_blank">Chusik Ñan — Territorio y Turismo Rural</a></p>
     </div>
-  </div>
+</div>
 
-  <!-- Insights Estratégicos -->
-  <div class="mt-12 grid md:grid-cols-3 gap-6">
-    <div class="bg-gradient-to-br from-[#003DA5] to-blue-700 text-white p-6 rounded-2xl">
-      <h4 class="text-lg font-bold mb-4">🚀 Mayor Potencial de Crecimiento</h4>
-      <p class="text-sm text-blue-100">Chorrillos y SJM lideran con proyecciones +7% anual. Ideal para inversores con visión a 5+ años.</p>
-    </div>
-    <div class="bg-gradient-to-br from-[#DC1C2E] to-red-600 text-white p-6 rounded-2xl">
-      <h4 class="text-lg font-bold mb-4">🏆 Mejor Estabilidad</h4>
-      <p class="text-sm text-red-100">Miraflores y San Borja ofrecen seguridad y liquidez. Perfecto para preservación de capital.</p>
-    </div>
-    <div class="bg-gradient-to-br from-purple-600 to-purple-800 text-white p-6 rounded-2xl">
-      <h4 class="text-lg font-bold mb-4">🌊 Oportunidad Costa</h4>
-      <p class="text-sm text-purple-100">Rentabilidad estacional 10-12% en verano. Estrategia complementaria a portafolio principal.</p>
-    </div>
-  </div>
+<footer>
+    &copy; 2026 Chusik Ñan — Territorio y Turismo Rural. Todos los derechos reservados.<br>
+    M. Leandro Bobadilla S. — Canchaque, Piura, Perú.
+</footer>
 
-  <!-- Nota Metodológica -->
-  <div class="mt-8 bg-yellow-50 border border-yellow-200 rounded-xl p-6">
-    <div class="flex items-start">
-      <i class="ph ph-info text-2xl text-yellow-600 mr-3 mt-1"></i>
-      <div>
-        <h4 class="font-bold text-yellow-800 mb-2">Metodología de Análisis</h4>
-        <p class="text-sm text-yellow-700">
-          Datos basados en: 1) Análisis histórico 2019-2024, 2) Proyecciones económicas BCRP 2025-2026, 
-          3) Tendencias de desarrollo urbano, 4) Análisis de oferta/demanda por distrito, 
-          5) Proyectos de infraestructura confirmados. Como ingeniero, aplico metodología técnica 
-          para identificar patrones y oportunidades basadas en datos reales.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <!-- SECTION 5: CONTACTO -->
-    <section id="contact" class="view-section">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Contacto Directo</h2>
-          <p class="text-gray-600">¿Listo para invertir con seguridad? Escríbeme y coordina una reunión virtual o presencial.</p>
-        </div>
-        
-        <div class="grid md:grid-cols-2 gap-12">
-          <!-- Información de contacto -->
-          <div class="space-y-8">
-            <div class="flex items-start stats-card bg-white p-6 rounded-2xl shadow border border-gray-100">
-              <div class="bg-green-100 p-3 rounded-lg mr-4">
-                <i class="ph ph-whatsapp-logo text-2xl text-[#25d366]"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-lg">WhatsApp Directo</h3>
-                <p class="text-gray-600 mb-2">Respuesta en minutos</p>
-                <a href="https://wa.me/51971446653" class="text-[#003DA5] font-medium hover:underline text-lg">+51 971 446 653</a>
-                <p class="text-sm text-gray-500 mt-1">Horario: Lunes a Sábado 9:00 AM - 8:00 PM</p>
-              </div>
-            </div>
-            
-            <div class="flex items-start stats-card bg-white p-6 rounded-2xl shadow border border-gray-100">
-              <div class="bg-red-100 p-3 rounded-lg mr-4">
-                <i class="ph ph-envelope-simple text-2xl text-[#DC1C2E]"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-lg">Correo Electrónico</h3>
-                <p class="text-gray-600 mb-2">Para consultas detalladas y documentos</p>
-                <a href="mailto:lebosan@gmail.com" class="text-[#003DA5] font-medium hover:underline text-lg">lebosan@gmail.com</a>
-              </div>
-            </div>
-            
-            <div class="flex items-start stats-card bg-white p-6 rounded-2xl shadow border border-gray-100">
-              <div class="bg-blue-100 p-3 rounded-lg mr-4">
-                <i class="ph ph-map-pin text-2xl text-[#003DA5]"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-lg">Zonas de Operación</h3>
-                <p class="text-gray-600 mb-2">Lima Moderna</p>
-                <div class="flex flex-wrap gap-2 mt-2">
-                  <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">San Borja</span>
-                  <span class="bg-blue-100 text-blue-800 text-xs px-3 py-1 rounded-full">Surquillo</span>
-                  <span class="bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full">Santiago de Surco</span>
-                  <span class="bg-red-100 text-red-800 text-xs px-3 py-1 rounded-full">Chorrilos</span>
-                </div>
-                <p class="text-sm text-gray-500 mt-3">Reuniones en sitio, oficina o virtuales</p>
-              </div>
-            </div>
-          </div>
-          
-          <!-- Formulario de WhatsApp -->
-          <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
-            <h3 class="text-xl font-bold mb-6">Envíame un mensaje directo</h3>
-            <div class="space-y-4">
-              <div>
-                <label class="block text-gray-700 mb-2">Tu nombre completo</label>
-                <input type="text" id="contactName" placeholder="Ej: Juan Pérez" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-gray-700 mb-2">Número de WhatsApp</label>
-                <input type="tel" id="contactPhone" placeholder="Ej: +51 987 654 321" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-              </div>
-              <div>
-                <label class="block text-gray-700 mb-2">¿En qué te puedo ayudar?</label>
-                <select id="contactService" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
-                  <option value="">Selecciona un servicio</option>
-                  <option value="venta">Vender mi propiedad</option>
-                  <option value="compra">Comprar una propiedad</option>
-                  <option value="inversion">Asesoría de inversión</option>
-                  <option value="tasacion">Tasación profesional</option>
-                  <option value="otro">Otro servicio</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-gray-700 mb-2">Tu mensaje</label>
-                <textarea id="contactMessage" rows="4" placeholder="Hola Miguel, me interesa recibir asesoría para..." class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-              </div>
-              <button onclick="sendWhatsApp()" class="w-full bg-[#25d366] hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center mt-4">
-                <i class="ph ph-whatsapp-logo mr-2 text-xl"></i> Enviar por WhatsApp
-              </button>
-              <p class="text-center text-sm text-gray-500 mt-2">Responderé en menos de 15 minutos durante horario laboral</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-[#003DA5] text-white py-12">
-    <div class="container mx-auto px-4 text-center">
-      <h2 class="text-2xl font-bold mb-2">BobadillaS</h2>
-      <p class="text-blue-200 mb-8 text-sm">Ingeniería Aplicada a la Gestión Inmobiliaria</p>
-      <div class="flex justify-center space-x-8 mb-8">
-        <a href="https://wa.me/51971446653" class="hover:text-[#DC1C2E] transition-colors" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo text-3xl"></i></a>
-        <a href="https://linkedin.com" class="hover:text-[#DC1C2E] transition-colors" aria-label="LinkedIn"><i class="ph ph-linkedin-logo text-3xl"></i></a>
-        <a href="mailto:lebosan@gmail.com" class="hover:text-[#DC1C2E] transition-colors" aria-label="Email"><i class="ph ph-envelope-simple text-3xl"></i></a>
-      </div>
-      <div class="text-xs text-blue-200 border-t border-blue-800 pt-8">
-        <p>Cel: <a href="tel:+51971446653" class="hover:text-[#DC1C2E]">9 7144 6653</a> | Email: <a href="mailto:lebosan@gmail.com" class="hover:text-[#DC1C2E]">lebosan@gmail.com</a></p>
-        <p class="mt-2">© 2026 Gestión Inmobiliaria BobadillaS. Todos los derechos reservados. | Agente MVCS 20679 | Ing. Geógrafo CIP 79921</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/51971446653?text=Hola%20Miguel,%20vi%20tu%20página%20web%20y%20me%20interesa%20recibir%20asesoría%20inmobiliaria." 
-     class="whatsapp-float md:hidden" target="_blank" aria-label="Contactar por WhatsApp">
-    <i class="ph ph-whatsapp-logo"></i>
-  </a>
-
-    <!-- Scripts -->
-  <script>
-    // Navegación entre secciones
-    function navigate(viewId) {
-      // Si se hace clic en Blog, redirigir a blog.html
-      if (viewId === 'blog') {
-        window.location.href = 'blog.html';
-        return;
-      }
-      
-      document.querySelectorAll('.view-section').forEach(el => {
-        el.classList.remove('active');
-      });
-      const selected = document.getElementById(viewId);
-      if (selected) {
-        selected.classList.add('active');
-      }
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.remove('active', 'text-[#003DA5]', 'font-bold');
-        btn.classList.add('text-gray-500');
-        // VERIFICACIÓN MODIFICADA: Añade check para btn.getAttribute('onclick')
-        if (btn.getAttribute('onclick') && btn.getAttribute('onclick').includes(viewId)) {
-          btn.classList.add('active', 'text-[#003DA5]', 'font-bold');
-          btn.classList.remove('text-gray-500');
-        }
-      });
-      document.getElementById('mobile-menu').classList.add('hidden');
-    }
-
-    // Menú móvil
-    document.getElementById('mobile-menu-button').addEventListener('click', function() {
-      const menu = document.getElementById('mobile-menu');
-      menu.classList.toggle('hidden');
-    });
-
-    // Gráfico de proyección de plusvalía 2024-2026
-    const appreciationCtx = document.getElementById('appreciationChart');
-    if (appreciationCtx) {
-      new Chart(appreciationCtx.getContext('2d'), {
-        type: 'line',
-        data: {
-          labels: ['2024', '2025', '2026 (Proy)'],
-          datasets: [
-            {
-              label: 'Miraflores (TIER 1)',
-              data: [3650, 3800, 3960],
-              borderColor: '#003DA5',
-              backgroundColor: 'rgba(0, 61, 165, 0.1)',
-              tension: 0.4,
-              fill: true
-            },
-            {
-              label: 'Barranco (TIER 2)',
-              data: [2980, 3200, 3420],
-              borderColor: '#DC1C2E',
-              backgroundColor: 'rgba(220, 28, 46, 0.1)',
-              tension: 0.4,
-              fill: true
-            },
-            {
-              label: 'Chorrillos (Emergente)',
-              data: [1680, 1800, 1930],
-              borderColor: '#9333ea',
-              backgroundColor: 'rgba(147, 51, 234, 0.1)',
-              tension: 0.4,
-              fill: true
-            },
-            {
-              label: 'San Juan de Miraflores',
-              data: [1380, 1500, 1630],
-              borderColor: '#f59e0b',
-              backgroundColor: 'rgba(245, 158, 11, 0.1)',
-              tension: 0.4,
-              fill: true
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          plugins: {
-            legend: {
-              position: 'top',
-            },
-            tooltip: {
-              callbacks: {
-                label: function(context) {
-                  return `${context.dataset.label}: $${context.parsed.y}/m²`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: {
-              beginAtZero: false,
-              min: 1000,
-              ticks: {
-                callback: function(value) {
-                  return '$' + value.toLocaleString();
-                }
-              },
-              title: {
-                display: true,
-                text: 'USD por m²'
-              }
-            },
-            x: {
-              title: {
-                display: true,
-                text: 'Año'
-              }
-            }
-          }
-        }
-      });
-    }
-
-    // Función para enviar WhatsApp
-    function sendWhatsApp() {
-      const name = document.getElementById('contactName').value;
-      const phone = document.getElementById('contactPhone').value;
-      const service = document.getElementById('contactService').value;
-      const message = document.getElementById('contactMessage').value;
-      
-      const serviceText = service ? `Servicio de interés: ${document.getElementById('contactService').options[document.getElementById('contactService').selectedIndex].text}. ` : '';
-      
-      const text = `Hola Miguel, soy ${name} (${phone}). ${serviceText}${message}`;
-      const encoded = encodeURIComponent(text);
-      window.open(`https://wa.me/51971446653?text=${encoded}`, '_blank');
-    }
-
-    // Inicialización
-    document.addEventListener('DOMContentLoaded', function() {
-      // Activar la primera sección por defecto
-      navigate('vision');
-    });
-  </script>
 </body>
 </html>
