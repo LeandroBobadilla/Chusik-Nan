@@ -1,2 +1,7 @@
-# Gestion-Inmobiliaria
-Sitio web de Gestión Inmobiliaria BobadillaS, con contenidos sobre catastro, zonificación y desarrollo urbano, además de servicios de asesoría inmobiliaria
+# Chusik Ñan — Territorio y Turismo Rural
+
+Sitio web oficial de **Chusik Ñan**, iniciativa de emprendimiento y articulación rural en Canchaque, Piura, Perú.
+
+Turismo rural comunitario, agricultura familiar y patrimonio territorial.
+
+🌐 Web: https://leandrobobadilla.github.io/Chusik-Nan/
